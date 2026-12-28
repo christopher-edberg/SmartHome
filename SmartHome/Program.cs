@@ -1,10 +1,8 @@
 ﻿namespace SmartHome
 {
-    using SmartHome.Classes;
+    using SmartHome.Classes.Subclasses;
     using SmartHome.Controller;
     using System;
-    using System.Collections.Generic;
-    using System.Runtime.CompilerServices;
 
     class Program
     {
@@ -26,7 +24,10 @@
             controller.TurnOffAll();
             controller.PrintStatusReport();
 
-
+            Washer w = new Washer("LG", "Laundry room", 8);
+            var date1 = new DateTime(2027, 5, 1, 8, 30, 52);
+            var date2 = new DateTime(2026, 12, 28, 19, 30, 52);
+            w.Schedule(date2);
         }
 
     }

@@ -1,4 +1,4 @@
-﻿namespace SmartHome.Classes
+﻿namespace SmartHome.Classes.Subclasses
 {
     public class Refrigerator : Appliance
     {

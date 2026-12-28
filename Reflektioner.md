@@ -143,11 +143,16 @@ På detta sätt så behöver vi inte modifiera SmartHomeController när vi lägg
 
 **Vad skulle det innebära för kylskåpet om `Schedule()` låg i `Appliance`?** Varför valde vi ett interface?
 
-_Mitt svar_
+Den skulle kunna kallas på en instans av kylskåpet trots att det inte är logiskt. Vi kan overrida den med en tom implementation men det är inte ett bra val då den ej borde ha metoden överhuvudtaget. 
+
+Vi använder ett interface för att dölja implementationsdetaljer och ändå kunna ha kvar fördelen med polymorphism. 
+Men den stora anledningen är att man inte kan ärva från två klasser, men man kan implementera flera interfaces.
+
 
 **Vad betyder `null` för `NextRun`?** Jämför att anropa `Schedule(...)` med att försöka tilldela `NextRun` ett värde direkt i `Main`. Vilken kontroll vill du att alla bokningar ska gå igenom?
 
-_Mitt svar_
+För null så betyder det att det inte finns någon schemalagt start. Schedule metoden har varifieringslogik implementerad så det är den vi vill använda för att se till att användaren skickar in vettiga värden. 
+Tilldelning direkt går ej på grund av private set vilket är att föredra i detta fall, då vi måste verifiera tiden.
 
 ## Del 9 – Hur schemalägger du rätt apparater?
 

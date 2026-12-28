@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace SmartHome.Classes
+namespace SmartHome.Classes.Subclasses
 {
 
     public class GamingConsole : Appliance
