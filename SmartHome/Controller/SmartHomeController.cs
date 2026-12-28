@@ -51,6 +51,15 @@ namespace SmartHome.Controller
             }
             return totalEnergy;
         }
+        public void ScheduleAllSchedulableDevices(DateTime time)
+        {
+            foreach (Appliance device in _devices)
+            {
+                if(device is ISchedulable dev)
+                    dev.Schedule(time);
+            }
+        }
+
     }
 
 }

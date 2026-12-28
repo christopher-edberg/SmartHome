@@ -1,5 +1,6 @@
 ﻿namespace SmartHome
 {
+    using SmartHome.Classes;
     using SmartHome.Classes.Subclasses;
     using SmartHome.Controller;
     using System;
@@ -27,9 +28,27 @@
             Washer w = new Washer("LG", "Laundry room", 8);
             var date1 = new DateTime(2027, 5, 1, 8, 30, 52);
             var date2 = new DateTime(2026, 12, 28, 19, 30, 52);
-            w.Schedule(date2);
+            //w.Schedule(date2);
+            //controller.ScheduleAllSchedulableDevices(date2);
+            controller.ScheduleAllSchedulableDevices(DateTime.Now.AddHours(2));
+            Console.WriteLine("\n\n\n");
+            
         }
+        static void TestReferences()
+        {
+            Washer washer = new Washer("LG", "Laundry room", 8);
+            Appliance appliance = washer;
+            ISchedulable schedulable = washer;
+            object obj = washer;
+            DateTime time = DateTime.Now.AddHours(2);
 
+            appliance.TurnOn();
+            Console.WriteLine(washer.IsOn);
+            schedulable.Schedule(time);
+            Console.WriteLine(washer.NextRun == time);
+
+
+        }
     }
 }
 

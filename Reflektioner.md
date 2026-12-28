@@ -158,11 +158,12 @@ Tilldelning direkt går ej på grund av private set vilket är att föredra i de
 
 **Vad förväntade du dig av `device.Schedule(time)`?** Varför gav det ett annat resultat än `device.TurnOn()`?
 
-_Mitt svar_
+Jag förväntar mig att det inte kompilerar då Appliance ej känner till Schedule, det gör endast klasserna och ISchedulable. Det behövs t.ex. ISchedulable.
 
 **Hur löste du uppgiften?** Förklara vad du kontrollerar, varför kontrollen behövs och hur du såg att bara avsedda apparater fick en tid.
 
-_Mitt svar_
+Som nämnt ovan så krävs det att klasserna implementerar ISchedulable så jag kontrollerar på liknande sätt som vi gjorde i if-satserna i del 2 genom att göra *if(device is ISchedulable dev)*, på det sättet så är de garanterade
+att ha en schedule metod implementerad. Detta krävs då Appliance ej känner till Schedulable så vi behöver interfacet, alternativet är att undersöka för varje klass individuellt. 
 
 ### Ett objekt, fyra referenser
 
@@ -170,19 +171,24 @@ Fyll i hela kolumnen **Min gissning** med ja eller nej innan du provar någon av
 
 | Rad | Kod | Min gissning | Kompilerar? | Varför? |
 | --- | --- | --- | --- | --- |
-| 1 | `washer.TurnOn();` | | | |
-| 2 | `appliance.TurnOn();` | | | |
-| 3 | `schedulable.TurnOn();` | | | |
-| 4 | `obj.TurnOn();` | | | |
-| 5 | `washer.Schedule(time);` | | | |
-| 6 | `appliance.Schedule(time);` | | | |
-| 7 | `schedulable.Schedule(time);` | | | |
-| 8 | `Console.WriteLine(appliance.CapacityKg);` | | | |
-| 9 | `Console.WriteLine(obj.GetType().Name);` | | | |
+| 1 | `washer.TurnOn();` | Ja| Ja | Den kallar en metod direkt på klassen. |
+| 2 | `appliance.TurnOn();` | Ja |Ja | Appliance känner till metoden. |
+| 3 | `schedulable.TurnOn();` | Nej | Nej | ISchedulable har ingen kännedom om TurnOn. |
+| 4 | `obj.TurnOn();` | Nej | Nej | Samma anledning som ovan. |
+| 5 | `washer.Schedule(time);` | Ja | Ja | Kallar en metod i klassen, inget konstigt. |
+| 6 | `appliance.Schedule(time);` |Nej |Nej | Återigen, Appliance känner inte till metoden då den inte implementerar interfacet. |
+| 7 | `schedulable.Schedule(time);` | Ja | Ja | Vårat interface känner till Schedule då washer implementerar interfacet, och den existerar i interfacet. |
+| 8 | `Console.WriteLine(appliance.CapacityKg);` | Nej |Nej | Klasser högre upp i arvkedjan känner inte till detaljer av de som ärver av basklassen. |
+| 9 | `Console.WriteLine(obj.GetType().Name);` | Ja | Ja | CLR sparar information om typen för varje object. |
 
 **Hur många tvättmaskiner skapade du?** Vad visade de två sista kontrollerna av `washer.IsOn` och `washer.NextRun == time`? Hur förklarar du det?
 
-_Mitt svar_
+Jag skapade en washer men vi har flera referenser till den instansen. Vi kallar på instansen genom flera olika klasser och interface men det är fortfarande samma objekt, vi tolkar det bara på olika sätt beroende på vad för information
+vi är intresserade av. Så om vi ändrar på samma objekt så är det självklart att IsOn och NextRun kommer att uppdateras oavsett genom vilken referens vi kallar på instansen genom.
+
+Washer scheduled for: 2026-12-28 19:46:40
+
+True
 
 ## Del 10 – Labb med virtual och override
 
