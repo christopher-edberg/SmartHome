@@ -17,7 +17,6 @@ namespace SmartHome.Classes
             base.TurnOn();
             Console.WriteLine($"{Brand} starts making coffeee.");
         }
-        public void PrintBrewingEnergy() { Console.WriteLine($"{Brand} {GetType().Name} uses 0.3 kWh per day."); }
         public override double GetDailyEnergyUsage()
         {
             // TODO: Returnera 0 tills vidare.

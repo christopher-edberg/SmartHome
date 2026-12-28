@@ -18,7 +18,6 @@ namespace SmartHome.Classes
             base.TurnOn();
             Console.WriteLine($"{Brand} washer starts a washing program.");
         }
-        public void PrintWashEnergy() { Console.WriteLine($"{Brand} {GetType().Name} uses 1.2 kWh per day."); }
         public override string GetInfo()
         {
             return $"{base.GetInfo()}, capacity: {CapacityKg} kg";

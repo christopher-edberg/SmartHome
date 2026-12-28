@@ -13,7 +13,6 @@
             base.TurnOn();
             Console.WriteLine($"{Brand} oven starts heating up.");
         }
-        public void PrintHeatingEnergy() { Console.WriteLine($"{Brand} {GetType().Name} uses 2.5 kWh per day."); }
         public override double GetDailyEnergyUsage()
         {
             // TODO: Returnera 0 tills vidare.

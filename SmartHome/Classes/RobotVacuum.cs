@@ -17,7 +17,6 @@
             base.TurnOff();
             Console.WriteLine($"Stop in : {GetType().Name}");
         }
-        public void PrintCleaningEnergy() { Console.WriteLine($"{Brand} {GetType().Name} uses 0.4 kWh per day."); }
         public override string GetInfo()
         {
             return $"{base.GetInfo()}, Battery Level: {BatteryLevel} %";

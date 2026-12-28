@@ -17,7 +17,6 @@
             base.TurnOff();
             Console.WriteLine($"Stop in : {GetType().Name}");
         }
-        public void PrintCoolingEnergy() { Console.WriteLine($"{Brand} {GetType().Name} uses 3.6 kWh per day."); }
         public override double GetDailyEnergyUsage()
         {
             // TODO: Returnera 0 tills vidare.

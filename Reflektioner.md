@@ -69,39 +69,42 @@ TurnOff existerar i basklassen Appliance, vi ärver den och kan därför anropa 
 
 **Vilken typ valde du för listan?** Vad hände när du försökte lägga till en sträng?
 
-_Mitt svar_
+Jag valde att den gemensamma typen Appliance då alla ärver från den och kan anses vara av typ Appliance. Fick Error: Argument 1: cannot convert from 'string' to 'SmartHome.Classes.Appliance' då vår lista är typsäker nu mot Appliance.
+
 
 **Varför går `device.TurnOn()` att kompilera nu?** Jämför med del 2.
 
-_Mitt svar_
+För nu har vi en klass (Appliance) som känner till funktionen TurnOn() och därför även de klasser som ärver från den. Den kommer välja den mest specifika implementationen som existerar för klasserna.
 
 **Vilken kod kördes när du följde anropet?**
 
 | Objekt i loopen | Metoden jag hamnade i eller utskriften jag såg |
 | --- | --- |
-| Tvättmaskinen | |
-| Robotdammsugaren | |
+| Tvättmaskinen |TurnOn inom klassen Washer, TurnOff inom Appliance |
+| Robotdammsugaren | TurnOn och Off inom RobotVacuum då jag overridar båda. |
 
 **Vad avgjorde vilken metod som kördes?** Vilken kod kunde du ta bort ur morgonrutinen och rapporten?
 
-_Mitt svar_
+Det som avgör vilken metod som körs är om det finns en mer specifik implementation än basklassens. Finns det en override så väljer koden att köra den. Jag kunde ta bort alla conditional statements.
 
 ### Experiment med basklassen
 
 | Test | Min gissning | Vad hände och varför? |
 | --- | --- | --- |
-| A. Tvättmaskinens egen energimetod är bortkommenterad | | |
-| B. Jag försöker skapa en `Appliance` direkt | | |
-| Jag upprepar B när klassen är abstrakt och konstruktorn fortfarande är publik | | |
-| Jag gör energimetoden abstrakt medan den saknas i `Washer` | | |
+| A. Tvättmaskinens egen energimetod är bortkommenterad | den kommer visa 0.0 då det är värdet i Appliance. | Visar 0.0, den använder basmetoden i Appliance. |
+| B. Jag försöker skapa en `Appliance` direkt | Det kommer fungera men bara bas metoder. | Korrekt gissning då det är av typ Appliance |
+| Jag upprepar B när klassen är abstrakt och konstruktorn fortfarande är publik | Kan inte skapa en instans av abstract klass. | Korrekt gissning då man ej kan instantiera abstrakta typer. |
+| Jag gör energimetoden abstrakt medan den saknas i `Washer` | Den kommer klaga på att den inte är implementerad då abstrakta metoder är ett krav. | 'Washer' does not implement inherited abstract member 'Appliance.GetDailyEnergyUsage()' Abstrakta metoder kräver en implementation. |
 
 **Vilken skillnad gjorde konstruktorns åtkomst?** Jämför `public`, `protected` och `private` för en abstrakt basklass. Vad hände vid anropet från subklassen?
 
-_Mitt svar_
+public och protected fungerar, dock så fungerar inte private då subklasserna kallar på Appliance konstruktorn och private kan endast kommas åt inom klassen. De kan inte använda sig av den då den är private.
 
 **När passar `virtual` respektive `abstract`?** Använd `GetInfo()` och `GetDailyEnergyUsage()` som exempel. När skulle du upptäcka en bortglömd energimetod i de två varianterna?
 
-_Mitt svar_
+Virtual passar när man har en grund implementation även om den inte är klass specifik för subklasser, Abstract tvingar en att skapa en konkret implementation. GetInfo() kan ge ut generisk info som t.ex. vilket märke och vart den är, då är virtual bra.
+
+GetDailyEnergyUsage() ger ingen vettig information när den är generisk då alla apparater drar olika ström, den bör vara abstract.
 
 ## Del 6 – Skapa en SmartHomeController
 
