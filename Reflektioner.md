@@ -125,18 +125,19 @@ Det kan även användas för att beräkna totalförbrukningen under en vecka/må
 
 **Innan jag börjar** – vilken apparat väljer jag och vilka delar av den befintliga koden tror jag behöver ändras?
 
-_Mitt svar_
+GamingConsole. Jag kommer behöva lägga till enheten i main. Utöver det så kommer inget annan del av programmet påverkas då vi baserar den på Appliance och kan använda oss av generiska metoder om vi väljer det. 
 
 **Efter testet** – jämför med din commit från del 2.
 
 | Fråga | Kaffebryggaren i del 2 | Min nya apparat i del 7 |
 | --- | --- | --- |
-| Vilka befintliga metoder behövde jag ändra utöver att lägga till objektet i `Main`? | | |
-| Var i koden behövde jag känna till den konkreta apparattypen? | | |
+| Vilka befintliga metoder behövde jag ändra utöver att lägga till objektet i `Main`? | Run och print, behövde if-satser för att hantera kaffebryggaren. | Endast 1 rad i main för att lägga till apparaten. |
+| Var i koden behövde jag känna till den konkreta apparattypen? | I program filens metoder. |Endast när den skapades i main och inom själva klassen. |
 
 **Vilken lösning skulle du föredra om du fick tio nya apparattyper nästa vecka?** Motivera med ett exempel ur din kod.
 
-_Mitt svar_
+Jag skulle föredra att använda arv eller interface så man kan göra det generiskt utan att behöva ändra program metoder för att anpassa nya klasser. Vi behöver till exempel inte skriva om existerande kod för att kunna lägga till något.
+På detta sätt så behöver vi inte modifiera SmartHomeController när vi lägger till en enhet, den fungerar redan för alla enheter av typ Appliance och dess subklasser.
 
 ## Del 8 – Alla apparater kan inte göra allt
 

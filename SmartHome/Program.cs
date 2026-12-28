@@ -16,6 +16,7 @@
             controller.AddDevice(new Refrigerator("Samsung", "Kitchen", 4));
             controller.AddDevice(new CoffeeMachine("Moccamaster", "Kitchen", 6));
             controller.AddDevice(new Oven("Electrolux", "Kitchen", 250));
+            controller.AddDevice(new GamingConsole("Sony","Living room", 256));
             // TODO: Lägg till Refrigerator, Oven, RobotVacuum och CoffeeMachine.
             controller.PrintStatusReport();
             controller.TurnOnAll();

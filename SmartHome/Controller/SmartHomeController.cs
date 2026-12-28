@@ -31,11 +31,13 @@ namespace SmartHome.Controller
         }
         public void PrintStatusReport()
         {
+            Console.WriteLine();
             foreach (Appliance device in _devices)
             {
                 string info = device.GetInfo();
                 Console.WriteLine($"{info}, IsOn: {device.IsOn}");
             }
+            Console.WriteLine();
             // TODO: Skriv ut GetInfo() och IsOn för varje apparat.
         }
         public double GetTotalDailyEnergyUsage()
