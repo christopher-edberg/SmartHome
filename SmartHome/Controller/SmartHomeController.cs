@@ -1,0 +1,54 @@
+﻿using SmartHome.Classes;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace SmartHome.Controller
+{
+    public class SmartHomeController
+    {
+        private readonly List<Appliance> _devices = new List<Appliance>();
+        public void AddDevice(Appliance device)
+        {
+            // TODO: Lägg till apparaten i _devices.
+            _devices.Add(device);
+        }
+        public void TurnOnAll()
+        {
+            foreach (Appliance device in _devices)
+            {
+                device.TurnOn();
+            }
+            // TODO: Starta alla apparater.
+        }
+        public void TurnOffAll()
+        {
+            foreach (Appliance device in _devices)
+            {
+                device.TurnOff();
+            }
+            // TODO: Stäng av alla apparater.
+        }
+        public void PrintStatusReport()
+        {
+            foreach (Appliance device in _devices)
+            {
+                string info = device.GetInfo();
+                Console.WriteLine($"{info}, IsOn: {device.IsOn}");
+            }
+            // TODO: Skriv ut GetInfo() och IsOn för varje apparat.
+        }
+        public double GetTotalDailyEnergyUsage()
+        {
+            double totalEnergy = 0.0;
+            // TODO: Summera GetDailyEnergyUsage() för alla apparater.
+            // Returnera totalsumman.
+            foreach (Appliance device in _devices)
+            {
+                totalEnergy += device.GetDailyEnergyUsage();
+            }
+            return totalEnergy;
+        }
+    }
+
+}

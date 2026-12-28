@@ -106,15 +106,20 @@ Virtual passar när man har en grund implementation även om den inte är klass 
 
 GetDailyEnergyUsage() ger ingen vettig information när den är generisk då alla apparater drar olika ström, den bör vara abstract.
 
+Man märker den abstracta metoden direkt då den inte kompilerar utan, virtual kommer använda bas implementationen och då får man hålla koll på t.ex. siffrorna, svårare att upptäcka.
+
 ## Del 6 – Skapa en SmartHomeController
 
 **Vad visade statusrapporterna före start, efter start och efter stopp?** Hur kontrollerade du att summan för de fem apparaterna stämde?
 
-_Mitt svar_
+Det visade att alla apparater var avstängda samt deras positioner. Efter start så var alla satta till true. Efter stop så är alla satta till false igen. Jag kontrollräknade mot de förväntade värdena. Kan även ses genom debugging och se vilka metoder 
+som den hoppar in i.
 
 **Varför returnerar `GetTotalDailyEnergyUsage()` ett tal?** Ge ett exempel på hur du kan använda resultatet till något annat än en utskrift.
 
-_Mitt svar_
+El kan vara dyrt, då kanske man vill sätta en begränsning på hushållets energiförbrukning och då stänga av enheter för att hålla sig under gränsen. 
+Det kan även användas för att beräkna totalförbrukningen under en vecka/månad/år.
+
 
 ## Del 7 – Lägg till en ny apparat
 

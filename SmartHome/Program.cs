@@ -1,6 +1,7 @@
 ﻿namespace SmartHome
 {
     using SmartHome.Classes;
+    using SmartHome.Controller;
     using System;
     using System.Collections.Generic;
     using System.Runtime.CompilerServices;
@@ -9,19 +10,29 @@
     {
         static void Main()
         {
-            List<Appliance> devices = new List<Appliance>();
-            // TODO: Skapa en av varje apparat och lägg dem i devices.
-            devices.Add(new Washer("LG","Laundry room",8));
-            devices.Add(new Oven("Electrolux","Kitchen", 250));
-            devices.Add(new Refrigerator("Samsung","Kitchen", 4));
-            devices.Add(new RobotVacuum("Xiaomi","Living room", 80));
-            devices.Add(new CoffeeMachine("Moccamaster","Kitchen", 6));
+            SmartHomeController controller = new SmartHomeController();
+            controller.AddDevice(new Washer("LG", "Laundry room", 8));
+            controller.AddDevice(new RobotVacuum("Xiaomi", "Living room", 80));
+            controller.AddDevice(new Refrigerator("Samsung", "Kitchen", 4));
+            controller.AddDevice(new CoffeeMachine("Moccamaster", "Kitchen", 6));
+            controller.AddDevice(new Oven("Electrolux", "Kitchen", 250));
+            // TODO: Lägg till Refrigerator, Oven, RobotVacuum och CoffeeMachine.
+            controller.PrintStatusReport();
+            controller.TurnOnAll();
+            controller.PrintStatusReport();
+            double total = controller.GetTotalDailyEnergyUsage();
+            Console.WriteLine($"Total daily energy usage: {total:F1} kWh");
+            controller.TurnOffAll();
+            controller.PrintStatusReport();
 
-            RunMorningRoutine(devices);
-            Console.WriteLine();
-            ReportAllEnergy(devices);
+
         }
-        static void RunMorningRoutine(List<Appliance> devices)
+
+    }
+}
+
+/*
+ * static void RunMorningRoutine(List<Appliance> devices)
         {
             foreach (Appliance device in devices)
             {
@@ -43,6 +54,4 @@
                 Console.WriteLine($"{device.GetType().Name} {info} Energy usage: {energy}");
             }
         }
-    }
-
-}
+*/
