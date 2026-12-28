@@ -9,11 +9,12 @@
         {
             List<object> devices = new List<object>();
             // TODO: Skapa en av varje apparat och lägg dem i devices.
-            devices.Add(new Washer("LG",8));
-            devices.Add(new Oven("Electrolux", 250));
-            devices.Add(new Refrigerator("Samsung", 4));
-            devices.Add(new RobotVacuum("Xiaomi", 80));
-            devices.Add(new CoffeeMachine("Moccamaster", 6));
+            devices.Add(new Washer("LG","Laundry room",8));
+            devices.Add(new Oven("Electrolux","Kitchen", 250));
+            devices.Add(new Refrigerator("Samsung","Kitchen", 4));
+            devices.Add(new RobotVacuum("Xiaomi","Living room", 80));
+            devices.Add(new CoffeeMachine("Moccamaster","Kitchen", 6)); 
+
             RunMorningRoutine(devices);
             Console.WriteLine();
             ReportAllEnergy(devices);

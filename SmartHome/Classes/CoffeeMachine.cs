@@ -4,18 +4,24 @@ using System.Text;
 
 namespace SmartHome.Classes
 {
-    public class CoffeeMachine
+    public class CoffeeMachine : Appliance
     {
-        public string Brand { get; set; }
         public int CupsPerBrew { get; set; }
 
-        public CoffeeMachine(string brand, int cupsPerBrew)
+        public CoffeeMachine(string brand,string room, int cupsPerBrew) : base(brand,room)
         {
-            Brand = brand;
             CupsPerBrew = cupsPerBrew;
         }
-        public void TurnOn() { Console.WriteLine($"Start in : {GetType().Name}"); }
-        public void TurnOff() { Console.WriteLine($"Stop in : {GetType().Name}"); }
+        public override void TurnOn()
+        {
+            base.TurnOn();
+            Console.WriteLine($"{Brand} starts making coffeee.");
+        }
         public void PrintBrewingEnergy() { Console.WriteLine($"{Brand} {GetType().Name} uses 0.3 kWh per day."); }
+        public override double GetDailyEnergyUsage()
+        {
+            // TODO: Returnera 0 tills vidare.
+            return 0.3;
+        }
     }
 }

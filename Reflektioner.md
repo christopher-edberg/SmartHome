@@ -42,26 +42,26 @@ object does not contain a definition for TurnOn/off and no accessible extension 
 
 **Vad hör hemma i `Appliance`?** Ge ett exempel på något som alla apparater har gemensamt och något som hör till en viss apparat.
 
-_Mitt svar_
+Brand, alla apparater ska ha ett märke. Ett exempel på något som bara Kaffebryggaren ska ha är CupsPerBrew.
 
 **Vad hände när du försökte ändra `IsOn` direkt i `Main`?** Hur kan du ändra apparatens tillstånd via dess metoder?
 
-_Mitt svar_
+Set accessor is inaccessible. Den är protected, vilket betyder att bara metoder inom klassen får ändra eller i andra klasser som ärver av Appliance.
 
 ## Del 4 – Låt apparaterna ärva från Appliance
 
 **Vad gör `base(brand, room)` i konstruktorn?** Vad gör `base.TurnOn()` i startmetoden?
 
-_Mitt svar_
+base(brand,room) kallar konstruktorn ifrån appliance för att sätta brand och room. Den kallar metoden i Appliance och ändrar värdet på IsOn till true.
 
 | Test med en ny tvättmaskin | Min gissning före testet | Vad skrevs ut? | Värdet på `IsOn` efter start |
 | --- | --- | --- | --- |
-| Med `base.TurnOn()` | | | |
-| Utan `base.TurnOn()` | | | |
+| Med `base.TurnOn()` | Att bool IsOn skrivs ut som true.| washer starts a washing program. true  | true |
+| Utan `base.TurnOn()` |Att bool IsOn skrivs ut som false. |washer starts a washing program. false | false |
 
 **Hur förklarar du resultatet?** Vilken metod kunde du ta bort från en subklass och ändå anropa? Var fanns koden som kördes?
 
-_Mitt svar_
+TurnOff existerar i basklassen Appliance, vi ärver den och kan därför anropa den. Resultatet förklaras genom att vi aldrig kallar på metoden som styr IsOn när vi tar bort base.TurnOn() så den kommer fortsätta vara false.
 
 ## Del 5 – Använd en polymorf lista
 

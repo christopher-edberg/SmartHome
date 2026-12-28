@@ -1,18 +1,23 @@
 ﻿namespace SmartHome.Classes
 {
-    public class Oven
+    public class Oven : Appliance
     {
-        public string Brand { get; set; }
         public int MaxTemperature { get; set; }
 
-        public Oven(string brand, int maxTemperature)
+        public Oven(string brand,string room, int maxTemperature) : base(brand,room)
         {
-            Brand = brand;
             MaxTemperature = maxTemperature;
         }
-        public void TurnOn() { Console.WriteLine($"Start in : {GetType().Name}"); }
-        public void TurnOff() { Console.WriteLine($"Stop in : {GetType().Name}"); }
+        public override void TurnOn()
+        {
+            base.TurnOn();
+            Console.WriteLine($"{Brand} oven starts heating up.");
+        }
         public void PrintHeatingEnergy() { Console.WriteLine($"{Brand} {GetType().Name} uses 2.5 kWh per day."); }
-        
+        public override double GetDailyEnergyUsage()
+        {
+            // TODO: Returnera 0 tills vidare.
+            return 2.5;
+        }
     }
 }
