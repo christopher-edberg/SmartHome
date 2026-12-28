@@ -32,7 +32,14 @@
             //controller.ScheduleAllSchedulableDevices(date2);
             controller.ScheduleAllSchedulableDevices(DateTime.Now.AddHours(2));
             Console.WriteLine("\n\n\n");
-            
+
+            {
+                Appliance device = new Washer("LG", "Laundry room", 8);
+                device.TurnOn();
+                Console.WriteLine(device.IsOn);
+            }
+
+
         }
         static void TestReferences()
         {

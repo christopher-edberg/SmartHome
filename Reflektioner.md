@@ -196,9 +196,9 @@ Sätt tillbaka `virtual` efter test A. Sätt tillbaka `override` när du har pro
 
 | Test | Min gissning | Fel, varning eller utskrift | Min förklaring |
 | --- | --- | --- | --- |
-| A. Ta bort `virtual` från basklassens `TurnOn()` | | | |
-| B. Ta bort `override` i `Washer` och anropa via `Appliance` | | | |
-| B. Behåll ändringen i `Washer` men anropa via `Washer` | | | |
+| A. Ta bort `virtual` från basklassens `TurnOn()` | Kompilerar ej då vi har kvar override. |'Washer.TurnOn()': cannot override inherited member 'Appliance.TurnOn()' because it is not marked virtual, abstract, or override | Vi har kvar override i våra klasser som ärver av basklassen och därför kompilerar det ej. |
+| B. Ta bort `override` i `Washer` och anropa via `Appliance` | Den kommer troligtvis använda basklassens TurnOn. |Skriver bara ut True. | Eftersom vi kallar på base-metoden och den inte är skrivs över med override i subklassen so kommer den använda bas-implementationen då den endast kopplar TurnOn i washer med washer object inte Appliance.|
+| B. Behåll ändringen i `Washer` men anropa via `Washer` | Fungerar och använder Washer TurnOn |LG washer starts a washing program. True | Nu kallar vi metoden i Washer direkt med Washer klassen och kommer därför inte använda bas-klassens TurnOn. |
 
 **Vad avgör vilka anrop kompilatorn tillåter?** Vad avgör vilken implementation som körs när en virtuell metod har skrivits över?
 
