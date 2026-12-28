@@ -13,29 +13,30 @@ Lägg `Reflektioner.md` i roten av ditt Git-repo och fyll i filen medan du arbet
 
 **Vad är skillnaden mellan `device is Washer` och `(Washer)device`?** Vad händer om du försöker casta ett kylskåp till en tvättmaskin via en variabel av typen `object`?
 
-_Mitt svar_
+device is Washer testar om objektet faktiskt är en Washer medans (Washer) castar direkt till Washer utan att bry sig om det är ens möjligt.  Om vi castar utan att kolla först så får vi ett InvalidCastException.
 
 **Varför fungerar `washer.StartWash()` när `device.StartWash()` inte gör det?** Hur många tvättmaskiner finns det i exemplet? Jämför med `device is Washer washer`.
 
-_Mitt svar_
+För att vi har då sagt att washer faktiskt är en Washer medans device utan cast bara är ett object som inte har metoderna. Washer ärver från object inte åt andra hållet så den har inte åtkomst till metod. En tvättmaskin i exemplet.
+
 
 **Innan du går vidare** – vilka två metoder tror du att du behöver ändra för att lägga till en kaffebryggare?
 
-_Mitt svar_
+RunMorningRoutine och ReportAllEnergy, de har inte if-satser som stödjer nya klasser.
 
 ## Del 2 – Lägg till en ny apparat
 
 | Vad ändrade jag? | Vad såg jag i morgonrutinen? | Vad såg jag i energirapporten? |
 | --- | --- | --- |
-| Lade bara till kaffebryggaren i listan | | |
-| Uppdaterade även morgonrutinen | | |
-| Uppdaterade även rapporten | | |
+| Lade bara till kaffebryggaren i listan | Samma som tidigare, ingen kaffebryggare|Samma som tidigare, ingen kaffebryggare |
+| Uppdaterade även morgonrutinen |Kaffebryggaren las till. |Samma som tidigare, ingen kaffebryggare |
+| Uppdaterade även rapporten |Kaffebryggaren las till. | Kaffebryggaren las till.|
 
 **Räckte det att byta namn på metoderna?** Vad trodde du? Vad sa kompilatorn om den gemensamma loopen och varför?
 
-_Mitt svar_
+object does not contain a definition for TurnOn/off and no accessible extension method. Det räcker inte då objectet fortfarande inte vet vad för typ ärvda klasser har.
 
-- [ ] Jag har återställt den fungerande loopen och gjort en commit i Git som jag kan gå tillbaka till i del 7.
+- [X] Jag har återställt den fungerande loopen och gjort en commit i Git som jag kan gå tillbaka till i del 7.
 
 ## Del 3 – Refaktorera till polymorfism
 
