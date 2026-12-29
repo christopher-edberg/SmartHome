@@ -16,9 +16,11 @@
             controller.AddDevice(new CoffeeMachine("Moccamaster", "Kitchen", 6));
             controller.AddDevice(new Oven("Electrolux", "Kitchen", 250));
             controller.AddDevice(new GamingConsole("Sony","Living room", 256));
+            controller.AddDevice(new Aircondition("Daikin", "Hallway", 22));
             // TODO: Lägg till Refrigerator, Oven, RobotVacuum och CoffeeMachine.
             controller.PrintStatusReport();
             controller.TurnOnAll();
+
             controller.PrintStatusReport();
             double total = controller.GetTotalDailyEnergyUsage();
             Console.WriteLine($"Total daily energy usage: {total:F1} kWh");
@@ -38,6 +40,8 @@
                 device.TurnOn();
                 Console.WriteLine(device.IsOn);
             }
+
+            Console.WriteLine("\n\n");
 
 
         }

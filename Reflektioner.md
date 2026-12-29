@@ -202,63 +202,92 @@ Sätt tillbaka `virtual` efter test A. Sätt tillbaka `override` när du har pro
 
 **Vad avgör vilka anrop kompilatorn tillåter?** Vad avgör vilken implementation som körs när en virtuell metod har skrivits över?
 
-_Mitt svar_
+Det som avgör är om metoder och egenskaper är om metoder och fält är tillgängliga genom den typ används. T.ex. Washer eller Appliance. 
+
+Vad som avgör vilken implementation som körs vid override bestäms av vilken typ av objektet faktiskt är
+när det skapas; jag nämnde tidigare att CLR sparar information om typen för varje object, och då väljer programmet den mest specifika metoden för typen vid körning. 
 
 ## Del 11 – Labb med new (frivillig)
 
 | Test | Min gissning | Vilken metod körde `lamp1`? | Vilken metod körde `lamp2`? |
 | --- | --- | --- | --- |
-| `new` i metoddeklarationen | | | |
-| `override` i metoddeklarationen | | | |
+| `new` i metoddeklarationen | Den kommer köra Specifika implementationen för lamp1 och Appliance för lamp2. | SmartLamp | Appliance |
+| `override` i metoddeklarationen | SmartLamp | SmartLamp | SmartLamp |
 
 **Vad är skillnaden mellan att dölja och att skriva över en metod?**
 
-_Mitt svar_
+När vi använder new för att dölja en metod så kan vi inte dra nytta av polymorphism för den metoden längre.
+
+Om vi t.ex. har en metod1 i Appliance som kallar en annan virtual metod2 så kan vi implementera mer specialiserad version av metod 2 genom override. 
+Om vi använder oss av new så känner Basklassen inte längre till metoden och kallar därför den generiska Basmetod som den känner till. 
+
+Override extendar basklassens virtual metod, new döljer den tillgängliga basklassens metod.
 
 ## Del 12 – Labb med sealed (frivillig)
 
 **Vad hindrade `sealed override` dig från att göra i `PizzaOven`?** Vad fungerade fortfarande? Ge ett exempel på när du skulle vilja låsa en implementation.
 
-_Mitt svar_
+Sealed override förhindrade mig att skriva över den specifika metoden. Jag kunde fortfarande använde override på andra metoder. 
+
+Ett exempel på när man vill låsa en implementation kan vara att man kräver att man använder en viss valideringsmetod för något av säkerhets/funktionella skäl
+men man vill fortfarande att andra klasser ska kunna utöka funktionalitet. T.ex. hur man validerar ett kreditkort för transaktioner. Så man inte kan skriva över valideringen och sedan hitta på ett kort att betala med.
 
 ## Del 13 – Filtrera med ett interface (frivillig)
 
 **Vad har objekten i den filtrerade listan gemensamt?** Varför kan du läsa `NextRun` utan att göra en ny typkontroll?
 
-_Mitt svar_
+De är av typen ISchedulable som innehåller NextRun vilket garanterar att vi kan läsa NextRun utan typkontroll eftersom om de var av någon annan typ så skulle de ej ligga i listan.
+
+Om vi skulle explicit casta andra typer av apparater till ISchedulable så skulle programmet crasha med InvalidCastException, men vi ser till att endast de av rätt typ hamnar i listan från GetSchedulableDevices.
 
 ## Del 14 – Sök efter en apparat (frivillig)
 
 **Vilka kontroller behövdes?** Vad hände när du sökte efter LG, Electrolux och ett märke som saknades?
 
-_Mitt svar_
+Man behöver jämföra device.Brand med namnet i FindDEviceByBrand. 
+
+I main så krävs det att man undersöker om man fick tillbaka null eller en device, t.ex. appliance<strong>?</strong>.TurnOn();
+
+För att se till att vi kan schemalägga enheterna så behöver vi använda oss av (appliance is Ischedulable app) annars så kan vi inte kalla på metoden Schedule.
 
 ## Del 15 – Slututmaning
 
 **Innan jag börjar** – vad tror jag att jag kan återanvända och vad behöver jag skriva själv?
 
-_Mitt svar_
+Jag behöver skriva ny kod för själva klassen och property för måltemp. 
+
+Jag behöver skriva override metoder för energiförbrukningen och Getinfo.
+
+Implementera ISchedulable.
+
+Allt annat kan jag använda basklassen för.
 
 **Efter testet** – fyll i vad ditt program faktiskt visade.
 
 | Kontroll | Mitt resultat |
 | --- | --- |
-| Luftkonditioneringens måltemperatur i rapporten före och efter ändringen | |
-| Start och stopp för hela hemmet | |
-| Total förbrukning i kWh per dygn | |
-| Vilka apparater fick en tid och vilka hoppades över? | |
+| Luftkonditioneringens måltemperatur i rapporten före och efter ändringen |22 sedan 19 |
+| Start och stopp för hela hemmet | Alla visade true efter start och false efter stop. |
+| Total förbrukning i kWh per dygn |11.0 |
+| Vilka apparater fick en tid och vilka hoppades över? | Fick tid: Washer,Vacuum,CoffeeMachine,Aircondition. <br>Fick inte: Refrigerator, Oven, GamingConsole |
 
 **1. Vilka beslut behövde du fatta själv?** Ge ett exempel.
 
-_Mitt svar_
+Jag valde att inte skriva över TurnOn/Off(), behövs bara om man vill skriva ut att de startar/stoppas. Valde därför att dra nytta av arv istället och använda basklassens metoder.
 
 **2. Hur kunde luftkonditioneringen fungera ihop med den befintliga koden?**
 
-_Mitt svar_
+Fungerar enligt funktionskrav och uppfyller de förväntade resultaten.
 
 **3. Vilka objektorienterade principer använde du?** Visa var de syns i din kod.
 
-_Mitt svar_
+Jag använde mig av arv genom att använda TurnOn/Off från Appliance och även genom att använda mig av Appliance konstruktorn. 
+
+Jag använder mig även av polymorfism genom basklassens metoder genom att använda override på GetDailyEnergyUsage samt GetInfo.
+
+Jag använder mig av inkapsling genom till exempel ha internal på klassen Aircondition och även private set för NextRun. Även genom protected set för IsOn i tidigare delar inom Appliance. Private list _devices inom controllern.
+
+Jag har använt mig av abstraction genom den abstrakta klassen Appliance och GetDailyEnergyUsage som är en metod klass som implementeras i subklasser, men även genom användandet av interface ISchedulable.
 
 ## Avslutande frågor
 
@@ -266,23 +295,26 @@ Du kan hänvisa till ett tidigare svar om du redan har förklarat samma sak.
 
 **1. Vad är skillnaden mellan arv och polymorfism i din lösning?**
 
-_Mitt svar_
+I min lösning så är de väldigt nära kopplade men det finns några exempel där vi har polymorfism utan arv. Ett exempel är användningen av Ischedulable som låter oss använda en gemensam lista för alla apparater som kan
+schemaläggas. Skillnaden är även att arv låter oss använda funktioner som existerar i till exempel appliance medans polymorfism låter oss att override dessa virtuella metoder för att implementera mer specifika och mer passande 
+metoder beroende på klasstyp.
 
 **2. Hur kan du använda polymorfism utan att skapa en egen gemensam basklass?**
 
-_Mitt svar_
+Man kan göra det genom att använda sig av overloading och skapa flera olika metod-implementationer beroende på vad du får för parametrar, eller att skapa flera konstruktorer för olika parametrar. Man kan även använda sig av
+interface implementationer för att dra nytta av polymorfism.
 
 **3. Varför passar en abstrakt klass för `Appliance` och ett interface för `ISchedulable`?**
 
-_Mitt svar_
+För att Appliance innehåller delad funktionalitet och ISchedulable som är ett interface är ett kontrakt som säger att alla klasser som implementerar det, måste implementera Schedule så att de kan schemaläggas.
 
 **4. Hur kan en controller hantera en apparattyp som ännu inte fanns när du skrev den?**
 
-_Mitt svar_
+Genom polymorfism och abstraktion, den behöver inte veta implementationsdetaljer så länge den vet att nya apparater är av typ Appliance, då är det garanterat att de har rätt beteende för att fungera med controllern.
 
 **5. Vilken kod skulle du behöva ändra för att lägga till tio nya apparattyper i morgon?**
 
-_Mitt svar_
+Endast i main och kod för de nya apparaterna likt för luftkonditioneringen. 
 
 ## Inför inlämningen
 
