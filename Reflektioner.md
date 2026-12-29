@@ -13,7 +13,7 @@ Lägg `Reflektioner.md` i roten av ditt Git-repo och fyll i filen medan du arbet
 
 **Vad är skillnaden mellan `device is Washer` och `(Washer)device`?** Vad händer om du försöker casta ett kylskåp till en tvättmaskin via en variabel av typen `object`?
 
-device is Washer testar om objektet faktiskt är en Washer medan (Washer) castar direkt till Washer utan att bry sig om det ens möjligt.  Om vi castar utan att kolla först så får vi ett InvalidCastException.
+device is Washer testar om objektet faktiskt är en Washer medan (Washer) castar direkt till Washer utan att bry sig om det ens  är möjligt.  Om vi castar utan att kolla först så får vi ett InvalidCastException.
 
 **Varför fungerar `washer.StartWash()` när `device.StartWash()` inte gör det?** Hur många tvättmaskiner finns det i exemplet? Jämför med `device is Washer washer`.
 
@@ -30,7 +30,7 @@ RunMorningRoutine och ReportAllEnergy, de har inte if-satser som stödjer nya kl
 | --- | --- | --- |
 | Lade bara till kaffebryggaren i listan | Samma som tidigare, ingen kaffebryggare|Samma som tidigare, ingen kaffebryggare |
 | Uppdaterade även morgonrutinen |Kaffebryggaren lades till. |Samma som tidigare, ingen kaffebryggare |
-| Uppdaterade även rapporten |Kaffebryggaren laddes till. | Kaffebryggaren lades till.|
+| Uppdaterade även rapporten |Kaffebryggaren lades till. | Kaffebryggaren lades till.|
 
 **Räckte det att byta namn på metoderna?** Vad trodde du? Vad sa kompilatorn om den gemensamma loopen och varför?
 
@@ -98,13 +98,13 @@ Det som avgör vilken metod som körs är om det finns en mer specifik implement
 
 **Vilken skillnad gjorde konstruktorns åtkomst?** Jämför `public`, `protected` och `private` för en abstrakt basklass. Vad hände vid anropet från subklassen?
 
-public och protected fungerar, dock så fungerar inte private då subklasserna kallar på Appliance-konstruktorn och private kan endast kan nås inom klassen. De kan inte använda sig av den då den är private.
+public och protected fungerar, dock så fungerar inte private då subklasserna kallar på Appliance-konstruktorn och private endast kan nås inom klassen. De kan inte använda den eftersom den är private.
 
 **När passar `virtual` respektive `abstract`?** Använd `GetInfo()` och `GetDailyEnergyUsage()` som exempel. När skulle du upptäcka en bortglömd energimetod i de två varianterna?
 
-Virtual passar när man har en grundimplementation även om den inte är klass-specifik för subklasser, Abstract tvingar en att skapa en konkret implementation. GetInfo() kan ge ut generisk info som t.ex. vilket märke och var den är, då är virtual bra.
+Virtual passar när man har en grundimplementation även om den inte är klass-specifik för subklasser; Abstract tvingar en att skapa en konkret implementation. GetInfo() kan ge ut generisk info som t.ex. vilket märke och var den är, då är virtual bra.
 
-GetDailyEnergyUsage() ger ingen vettig information när den är generisk då alla apparater drar olika ström, den bör vara abstract.
+GetDailyEnergyUsage() ger ingen vettig information när den är generisk då alla apparater drar olika ström; den bör vara abstract.
 
 Man märker den abstracta metoden direkt då den inte kompilerar utan, virtual kommer använda bas implementationen och då får man hålla koll på t.ex. siffrorna, svårare att upptäcka.
 
