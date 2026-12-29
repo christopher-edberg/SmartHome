@@ -19,7 +19,6 @@
         }
         public override double GetDailyEnergyUsage()
         {
-            // TODO: Returnera 0 tills vidare.
             return 3.6;
         }
     }

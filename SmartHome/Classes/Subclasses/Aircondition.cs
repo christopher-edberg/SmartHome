@@ -32,8 +32,7 @@ namespace SmartHome.Classes.Subclasses
         }
         public override string GetInfo()
         {
-            return $"{Brand} is in {Room}, target temperature: {TargetTemp}";
-            // TODO: Returnera märke och rum, t.ex. "LG in Laundry room".
+            return $"{Brand} airconditioner is in {Room}, target temperature: {TargetTemp}";
         }
     }
 }

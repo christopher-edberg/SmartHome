@@ -14,22 +14,18 @@ namespace SmartHome.Classes
             Brand = brand;
             Room = room;
             //bool is default false
-            // TODO: Spara märke och rum. Apparaten ska vara avstängd.
         }
         public virtual string GetInfo()
         {
             return $"{Brand} is in {Room}.";
-            // TODO: Returnera märke och rum, t.ex. "LG in Laundry room".
         }
         public virtual void TurnOn()
         {
             IsOn = true;
-            // TODO: Sätt IsOn till true.
         }
         public virtual void TurnOff()
         {
             IsOn = false;
-            // TODO: Sätt IsOn till false.
         }
         public abstract double GetDailyEnergyUsage();
     }

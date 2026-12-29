@@ -19,7 +19,6 @@ namespace SmartHome.Classes.Subclasses
         }
         public override double GetDailyEnergyUsage()
         {
-            // TODO: Returnera 0 tills vidare.
             return 0.3;
         }
         public void Schedule(DateTime time)

@@ -21,11 +21,10 @@ namespace SmartHome.Classes.Subclasses
         }
         public override string GetInfo()
         {
-            return $"{base.GetInfo()}, storage capacity: {StorageGb} Gb";
+            return $"{base.GetInfo()} storage capacity: {StorageGb} Gb";
         }
         public override double GetDailyEnergyUsage()
         {
-            // TODO: Returnera 0 tills vidare.
             return 1.0;
         }
     }

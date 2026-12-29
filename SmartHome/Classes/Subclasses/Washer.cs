@@ -21,11 +21,10 @@ namespace SmartHome.Classes.Subclasses
         }
         public override string GetInfo()
         {
-            return $"{base.GetInfo()}, capacity: {CapacityKg} kg";
+            return $"{base.GetInfo()} capacity: {CapacityKg} kg";
         }
         public override double GetDailyEnergyUsage()
         {
-            // TODO: Returnera 0 tills vidare.
             return 1.2;
         }
         public void Schedule(DateTime time)

@@ -11,7 +11,6 @@ namespace SmartHome.Controller
         private readonly List<Appliance> _devices = new List<Appliance>();
         public void AddDevice(Appliance device)
         {
-            // TODO: Lägg till apparaten i _devices.
             _devices.Add(device);
         }
         public void TurnOnAll()
@@ -20,7 +19,6 @@ namespace SmartHome.Controller
             {
                 device.TurnOn();
             }
-            // TODO: Starta alla apparater.
         }
         public void TurnOffAll()
         {
@@ -28,7 +26,6 @@ namespace SmartHome.Controller
             {
                 device.TurnOff();
             }
-            // TODO: Stäng av alla apparater.
         }
         public void PrintStatusReport()
         {
@@ -36,16 +33,13 @@ namespace SmartHome.Controller
             foreach (Appliance device in _devices)
             {
                 string info = device.GetInfo();
-                Console.WriteLine($"{info}, IsOn: {device.IsOn}");
+                Console.WriteLine($"{info} IsOn: {device.IsOn}");
             }
             Console.WriteLine();
-            // TODO: Skriv ut GetInfo() och IsOn för varje apparat.
         }
         public double GetTotalDailyEnergyUsage()
         {
             double totalEnergy = 0.0;
-            // TODO: Summera GetDailyEnergyUsage() för alla apparater.
-            // Returnera totalsumman.
             foreach (Appliance device in _devices)
             {
                 totalEnergy += device.GetDailyEnergyUsage();
@@ -65,7 +59,6 @@ namespace SmartHome.Controller
             List<ISchedulable> result = new List<ISchedulable>();
             foreach (Appliance device in _devices)
             {
-                // TODO: Lägg till device om den implementerar ISchedulable.
                 if (device is ISchedulable dev)
                     result.Add(dev);
             }
@@ -73,7 +66,6 @@ namespace SmartHome.Controller
         }
         public Appliance? FindDeviceByBrand(string brand)
         {
-            // TODO: Leta i _devices och returnera första träffen eller null.
             foreach (Appliance device in _devices)
             {
                 if(device.Brand == brand) return device;

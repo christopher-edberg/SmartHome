@@ -9,7 +9,6 @@
         public override string GetInfo()
         {
             return $"{base.GetInfo()} PizzaOven.";
-            // TODO: Returnera märke och rum, t.ex. "LG in Laundry room".
         }
     }
 

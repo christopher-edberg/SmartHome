@@ -13,11 +13,11 @@ Lägg `Reflektioner.md` i roten av ditt Git-repo och fyll i filen medan du arbet
 
 **Vad är skillnaden mellan `device is Washer` och `(Washer)device`?** Vad händer om du försöker casta ett kylskåp till en tvättmaskin via en variabel av typen `object`?
 
-device is Washer testar om objektet faktiskt är en Washer medans (Washer) castar direkt till Washer utan att bry sig om det är ens möjligt.  Om vi castar utan att kolla först så får vi ett InvalidCastException.
+device is Washer testar om objektet faktiskt är en Washer medan (Washer) castar direkt till Washer utan att bry sig om det ens möjligt.  Om vi castar utan att kolla först så får vi ett InvalidCastException.
 
 **Varför fungerar `washer.StartWash()` när `device.StartWash()` inte gör det?** Hur många tvättmaskiner finns det i exemplet? Jämför med `device is Washer washer`.
 
-För att vi har då sagt att washer faktiskt är en Washer medans device utan cast bara är ett object som inte har metoderna. Washer ärver från object inte åt andra hållet så den har inte åtkomst till metod. En tvättmaskin i exemplet.
+För att vi har då sagt att washer faktiskt är en Washer medan device utan cast bara är ett object som inte har metoderna. Washer ärver från object, inte åt andra hållet, så den har inte åtkomst till metoder. En tvättmaskin i exemplet.
 
 
 **Innan du går vidare** – vilka två metoder tror du att du behöver ändra för att lägga till en kaffebryggare?
@@ -29,8 +29,8 @@ RunMorningRoutine och ReportAllEnergy, de har inte if-satser som stödjer nya kl
 | Vad ändrade jag? | Vad såg jag i morgonrutinen? | Vad såg jag i energirapporten? |
 | --- | --- | --- |
 | Lade bara till kaffebryggaren i listan | Samma som tidigare, ingen kaffebryggare|Samma som tidigare, ingen kaffebryggare |
-| Uppdaterade även morgonrutinen |Kaffebryggaren las till. |Samma som tidigare, ingen kaffebryggare |
-| Uppdaterade även rapporten |Kaffebryggaren las till. | Kaffebryggaren las till.|
+| Uppdaterade även morgonrutinen |Kaffebryggaren lades till. |Samma som tidigare, ingen kaffebryggare |
+| Uppdaterade även rapporten |Kaffebryggaren laddes till. | Kaffebryggaren lades till.|
 
 **Räckte det att byta namn på metoderna?** Vad trodde du? Vad sa kompilatorn om den gemensamma loopen och varför?
 
@@ -46,13 +46,13 @@ Brand, alla apparater ska ha ett märke. Ett exempel på något som bara Kaffebr
 
 **Vad hände när du försökte ändra `IsOn` direkt i `Main`?** Hur kan du ändra apparatens tillstånd via dess metoder?
 
-Set accessor is inaccessible. Den är protected, vilket betyder att bara metoder inom klassen får ändra eller i andra klasser som ärver av Appliance.
+Set accessor is inaccessible. Den är protected, vilket betyder att bara metoder inom klassen får ändra den eller metoder i andra klasser som ärver från Appliance.
 
 ## Del 4 – Låt apparaterna ärva från Appliance
 
 **Vad gör `base(brand, room)` i konstruktorn?** Vad gör `base.TurnOn()` i startmetoden?
 
-base(brand,room) kallar konstruktorn ifrån appliance för att sätta brand och room. Den kallar metoden i Appliance och ändrar värdet på IsOn till true.
+base(brand,room) kallar konstruktorn ifrån Appliance för att sätta brand och room. Den kallar metoden i Appliance och ändrar värdet på IsOn till true.
 
 | Test med en ny tvättmaskin | Min gissning före testet | Vad skrevs ut? | Värdet på `IsOn` efter start |
 | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ TurnOff existerar i basklassen Appliance, vi ärver den och kan därför anropa 
 
 **Vilken typ valde du för listan?** Vad hände när du försökte lägga till en sträng?
 
-Jag valde att den gemensamma typen Appliance då alla ärver från den och kan anses vara av typ Appliance. Fick Error: Argument 1: cannot convert from 'string' to 'SmartHome.Classes.Appliance' då vår lista är typsäker nu mot Appliance.
+Jag valde den gemensamma typen Appliance då alla ärver från den och kan anses vara av typ Appliance. Fick Error: Argument 1: cannot convert from 'string' to 'SmartHome.Classes.Appliance' då vår lista är typsäker nu mot Appliance.
 
 
 **Varför går `device.TurnOn()` att kompilera nu?** Jämför med del 2.
@@ -92,17 +92,17 @@ Det som avgör vilken metod som körs är om det finns en mer specifik implement
 | Test | Min gissning | Vad hände och varför? |
 | --- | --- | --- |
 | A. Tvättmaskinens egen energimetod är bortkommenterad | den kommer visa 0.0 då det är värdet i Appliance. | Visar 0.0, den använder basmetoden i Appliance. |
-| B. Jag försöker skapa en `Appliance` direkt | Det kommer fungera men bara bas metoder. | Korrekt gissning då det är av typ Appliance |
-| Jag upprepar B när klassen är abstrakt och konstruktorn fortfarande är publik | Kan inte skapa en instans av abstract klass. | Korrekt gissning då man ej kan instantiera abstrakta typer. |
+| B. Jag försöker skapa en `Appliance` direkt | Det kommer fungera men bara basmetoder. | Korrekt gissning då det är av typ Appliance |
+| Jag upprepar B när klassen är abstrakt och konstruktorn fortfarande är publik | Kan inte skapa en instans av abstrakt klass. | Korrekt gissning då man ej kan instansiera abstrakta typer. |
 | Jag gör energimetoden abstrakt medan den saknas i `Washer` | Den kommer klaga på att den inte är implementerad då abstrakta metoder är ett krav. | 'Washer' does not implement inherited abstract member 'Appliance.GetDailyEnergyUsage()' Abstrakta metoder kräver en implementation. |
 
 **Vilken skillnad gjorde konstruktorns åtkomst?** Jämför `public`, `protected` och `private` för en abstrakt basklass. Vad hände vid anropet från subklassen?
 
-public och protected fungerar, dock så fungerar inte private då subklasserna kallar på Appliance konstruktorn och private kan endast kommas åt inom klassen. De kan inte använda sig av den då den är private.
+public och protected fungerar, dock så fungerar inte private då subklasserna kallar på Appliance-konstruktorn och private kan endast kan nås inom klassen. De kan inte använda sig av den då den är private.
 
 **När passar `virtual` respektive `abstract`?** Använd `GetInfo()` och `GetDailyEnergyUsage()` som exempel. När skulle du upptäcka en bortglömd energimetod i de två varianterna?
 
-Virtual passar när man har en grund implementation även om den inte är klass specifik för subklasser, Abstract tvingar en att skapa en konkret implementation. GetInfo() kan ge ut generisk info som t.ex. vilket märke och vart den är, då är virtual bra.
+Virtual passar när man har en grundimplementation även om den inte är klass-specifik för subklasser, Abstract tvingar en att skapa en konkret implementation. GetInfo() kan ge ut generisk info som t.ex. vilket märke och var den är, då är virtual bra.
 
 GetDailyEnergyUsage() ger ingen vettig information när den är generisk då alla apparater drar olika ström, den bör vara abstract.
 
@@ -117,7 +117,7 @@ som den hoppar in i.
 
 **Varför returnerar `GetTotalDailyEnergyUsage()` ett tal?** Ge ett exempel på hur du kan använda resultatet till något annat än en utskrift.
 
-El kan vara dyrt, då kanske man vill sätta en begränsning på hushållets energiförbrukning och då stänga av enheter för att hålla sig under gränsen. 
+El kan vara dyr, då kanske man vill sätta en begränsning på hushållets energiförbrukning och då stänga av enheter för att hålla sig under gränsen. 
 Det kan även användas för att beräkna totalförbrukningen under en vecka/månad/år.
 
 
@@ -125,18 +125,18 @@ Det kan även användas för att beräkna totalförbrukningen under en vecka/må
 
 **Innan jag börjar** – vilken apparat väljer jag och vilka delar av den befintliga koden tror jag behöver ändras?
 
-GamingConsole. Jag kommer behöva lägga till enheten i main. Utöver det så kommer inget annan del av programmet påverkas då vi baserar den på Appliance och kan använda oss av generiska metoder om vi väljer det. 
+GamingConsole. Jag kommer behöva lägga till enheten i main. Utöver det så kommer ingen annan del av programmet påverkas då vi baserar den på Appliance och kan använda oss av generiska metoder om vi väljer det. 
 
 **Efter testet** – jämför med din commit från del 2.
 
 | Fråga | Kaffebryggaren i del 2 | Min nya apparat i del 7 |
 | --- | --- | --- |
 | Vilka befintliga metoder behövde jag ändra utöver att lägga till objektet i `Main`? | Run och print, behövde if-satser för att hantera kaffebryggaren. | Endast 1 rad i main för att lägga till apparaten. |
-| Var i koden behövde jag känna till den konkreta apparattypen? | I program filens metoder. |Endast när den skapades i main och inom själva klassen. |
+| Var i koden behövde jag känna till den konkreta apparattypen? | I programfilens metoder. |Endast när den skapades i main och inom själva klassen. |
 
 **Vilken lösning skulle du föredra om du fick tio nya apparattyper nästa vecka?** Motivera med ett exempel ur din kod.
 
-Jag skulle föredra att använda arv eller interface så man kan göra det generiskt utan att behöva ändra program metoder för att anpassa nya klasser. Vi behöver till exempel inte skriva om existerande kod för att kunna lägga till något.
+Jag skulle föredra att använda arv eller interface så man kan göra det generiskt utan att behöva ändra programmetoder för att anpassa nya klasser. Vi behöver till exempel inte skriva om existerande kod för att kunna lägga till något.
 På detta sätt så behöver vi inte modifiera SmartHomeController när vi lägger till en enhet, den fungerar redan för alla enheter av typ Appliance och dess subklasser.
 
 ## Del 8 – Alla apparater kan inte göra allt
@@ -151,8 +151,8 @@ Men den stora anledningen är att man inte kan ärva från två klasser, men man
 
 **Vad betyder `null` för `NextRun`?** Jämför att anropa `Schedule(...)` med att försöka tilldela `NextRun` ett värde direkt i `Main`. Vilken kontroll vill du att alla bokningar ska gå igenom?
 
-För null så betyder det att det inte finns någon schemalagt start. Schedule metoden har varifieringslogik implementerad så det är den vi vill använda för att se till att användaren skickar in vettiga värden. 
-Tilldelning direkt går ej på grund av private set vilket är att föredra i detta fall, då vi måste verifiera tiden.
+För null så betyder det att det inte finns någon schemalagd start. Schedule-metoden har varifieringslogik implementerad så det är den vi vill använda för att se till att användaren skickar in vettiga värden. 
+Tilldelning direkt går ej på grund av private set, vilket är att föredra i detta fall, då vi måste verifiera tiden.
 
 ## Del 9 – Hur schemalägger du rätt apparater?
 
@@ -163,7 +163,7 @@ Jag förväntar mig att det inte kompilerar då Appliance ej känner till Schedu
 **Hur löste du uppgiften?** Förklara vad du kontrollerar, varför kontrollen behövs och hur du såg att bara avsedda apparater fick en tid.
 
 Som nämnt ovan så krävs det att klasserna implementerar ISchedulable så jag kontrollerar på liknande sätt som vi gjorde i if-satserna i del 2 genom att göra *if(device is ISchedulable dev)*, på det sättet så är de garanterade
-att ha en schedule metod implementerad. Detta krävs då Appliance ej känner till Schedulable så vi behöver interfacet, alternativet är att undersöka för varje klass individuellt. 
+att ha en schedule-metod implementerad. Detta krävs då Appliance ej känner till Schedulable så vi behöver interfacet, alternativet är att undersöka för varje klass individuellt. 
 
 ### Ett objekt, fyra referenser
 
@@ -177,8 +177,8 @@ Fyll i hela kolumnen **Min gissning** med ja eller nej innan du provar någon av
 | 4 | `obj.TurnOn();` | Nej | Nej | Samma anledning som ovan. |
 | 5 | `washer.Schedule(time);` | Ja | Ja | Kallar en metod i klassen, inget konstigt. |
 | 6 | `appliance.Schedule(time);` |Nej |Nej | Återigen, Appliance känner inte till metoden då den inte implementerar interfacet. |
-| 7 | `schedulable.Schedule(time);` | Ja | Ja | Vårat interface känner till Schedule då washer implementerar interfacet, och den existerar i interfacet. |
-| 8 | `Console.WriteLine(appliance.CapacityKg);` | Nej |Nej | Klasser högre upp i arvkedjan känner inte till detaljer av de som ärver av basklassen. |
+| 7 | `schedulable.Schedule(time);` | Ja | Ja | Vårt interface känner till Schedule då washer implementerar interfacet, och den existerar i interfacet. |
+| 8 | `Console.WriteLine(appliance.CapacityKg);` | Nej |Nej | Klasser högre upp i arvkedjan känner inte till detaljer om de som ärver av basklassen. |
 | 9 | `Console.WriteLine(obj.GetType().Name);` | Ja | Ja | CLR sparar information om typen för varje object. |
 
 **Hur många tvättmaskiner skapade du?** Vad visade de två sista kontrollerna av `washer.IsOn` och `washer.NextRun == time`? Hur förklarar du det?
@@ -197,12 +197,12 @@ Sätt tillbaka `virtual` efter test A. Sätt tillbaka `override` när du har pro
 | Test | Min gissning | Fel, varning eller utskrift | Min förklaring |
 | --- | --- | --- | --- |
 | A. Ta bort `virtual` från basklassens `TurnOn()` | Kompilerar ej då vi har kvar override. |'Washer.TurnOn()': cannot override inherited member 'Appliance.TurnOn()' because it is not marked virtual, abstract, or override | Vi har kvar override i våra klasser som ärver av basklassen och därför kompilerar det ej. |
-| B. Ta bort `override` i `Washer` och anropa via `Appliance` | Den kommer troligtvis använda basklassens TurnOn. |Skriver bara ut True. | Eftersom vi kallar på base-metoden och den inte är skrivs över med override i subklassen so kommer den använda bas-implementationen då den endast kopplar TurnOn i washer med washer object inte Appliance.|
-| B. Behåll ändringen i `Washer` men anropa via `Washer` | Fungerar och använder Washer TurnOn |LG washer starts a washing program. True | Nu kallar vi metoden i Washer direkt med Washer klassen och kommer därför inte använda bas-klassens TurnOn. |
+| B. Ta bort `override` i `Washer` och anropa via `Appliance` | Den kommer troligtvis använda basklassens TurnOn. |Skriver bara ut True. | Eftersom vi kallar på base-metoden och den inte är skrivs över med override i subklassen så kommer den använda bas-implementationen då den endast kopplar TurnOn i washer med washer object, inte Appliance.|
+| B. Behåll ändringen i `Washer` men anropa via `Washer` | Fungerar och använder Washer TurnOn |LG washer starts a washing program. True | Nu kallar vi metoden i Washer direkt med Washer-klassen och kommer därför inte använda basklassens TurnOn. |
 
 **Vad avgör vilka anrop kompilatorn tillåter?** Vad avgör vilken implementation som körs när en virtuell metod har skrivits över?
 
-Det som avgör är om metoder och egenskaper är om metoder och fält är tillgängliga genom den typ används. T.ex. Washer eller Appliance. 
+Det som avgör är om metoder och egenskaper är tillgängliga genom den typ används. T.ex. Washer eller Appliance. 
 
 Vad som avgör vilken implementation som körs vid override bestäms av vilken typ av objektet faktiskt är
 när det skapas; jag nämnde tidigare att CLR sparar information om typen för varje object, och då väljer programmet den mest specifika metoden för typen vid körning. 
@@ -211,14 +211,14 @@ när det skapas; jag nämnde tidigare att CLR sparar information om typen för v
 
 | Test | Min gissning | Vilken metod körde `lamp1`? | Vilken metod körde `lamp2`? |
 | --- | --- | --- | --- |
-| `new` i metoddeklarationen | Den kommer köra Specifika implementationen för lamp1 och Appliance för lamp2. | SmartLamp | Appliance |
+| `new` i metoddeklarationen | Den kommer köra den specifika implementationen för lamp1 och Appliance för lamp2. | SmartLamp | Appliance |
 | `override` i metoddeklarationen | SmartLamp | SmartLamp | SmartLamp |
 
 **Vad är skillnaden mellan att dölja och att skriva över en metod?**
 
-När vi använder new för att dölja en metod så kan vi inte dra nytta av polymorphism för den metoden längre.
+När vi använder new för att dölja en metod så kan vi inte dra nytta av polymorfism för den metoden längre.
 
-Om vi t.ex. har en metod1 i Appliance som kallar en annan virtual metod2 så kan vi implementera mer specialiserad version av metod 2 genom override. 
+Om vi t.ex. har en metod1 i Appliance som kallar en annan virtual metod2 så kan vi implementera en mer specialiserad version av metod 2 genom override. 
 Om vi använder oss av new så känner Basklassen inte längre till metoden och kallar därför den generiska Basmetod som den känner till. 
 
 Override extendar basklassens virtual metod, new döljer den tillgängliga basklassens metod.
@@ -227,16 +227,16 @@ Override extendar basklassens virtual metod, new döljer den tillgängliga baskl
 
 **Vad hindrade `sealed override` dig från att göra i `PizzaOven`?** Vad fungerade fortfarande? Ge ett exempel på när du skulle vilja låsa en implementation.
 
-Sealed override förhindrade mig att skriva över den specifika metoden. Jag kunde fortfarande använde override på andra metoder. 
+Sealed override förhindrade mig att skriva över den specifika metoden. Jag kunde fortfarande använda override på andra metoder. 
 
-Ett exempel på när man vill låsa en implementation kan vara att man kräver att man använder en viss valideringsmetod för något av säkerhets/funktionella skäl
-men man vill fortfarande att andra klasser ska kunna utöka funktionalitet. T.ex. hur man validerar ett kreditkort för transaktioner. Så man inte kan skriva över valideringen och sedan hitta på ett kort att betala med.
+Ett exempel på när man vill låsa en implementation kan vara att man kräver att man använder en viss valideringsmetod av säkerhets-/funktionella skäl,
+men man vill fortfarande att andra klasser ska kunna utöka funktionaliteten. T.ex. hur man validerar ett kreditkort för transaktioner. Så man inte kan skriva över valideringen och sedan hitta på ett kort att betala med.
 
 ## Del 13 – Filtrera med ett interface (frivillig)
 
 **Vad har objekten i den filtrerade listan gemensamt?** Varför kan du läsa `NextRun` utan att göra en ny typkontroll?
 
-De är av typen ISchedulable som innehåller NextRun vilket garanterar att vi kan läsa NextRun utan typkontroll eftersom om de var av någon annan typ så skulle de ej ligga i listan.
+De är av typen ISchedulable som innehåller NextRun, vilket garanterar att vi kan läsa NextRun utan typkontroll eftersom om de var av någon annan typ så skulle de ej ligga i listan.
 
 Om vi skulle explicit casta andra typer av apparater till ISchedulable så skulle programmet crasha med InvalidCastException, men vi ser till att endast de av rätt typ hamnar i listan från GetSchedulableDevices.
 
@@ -256,7 +256,7 @@ För att se till att vi kan schemalägga enheterna så behöver vi använda oss 
 
 Jag behöver skriva ny kod för själva klassen och property för måltemp. 
 
-Jag behöver skriva override metoder för energiförbrukningen och Getinfo.
+Jag behöver skriva override-metoder för energiförbrukningen och Getinfo.
 
 Implementera ISchedulable.
 
@@ -269,11 +269,11 @@ Allt annat kan jag använda basklassen för.
 | Luftkonditioneringens måltemperatur i rapporten före och efter ändringen |22 sedan 19 |
 | Start och stopp för hela hemmet | Alla visade true efter start och false efter stop. |
 | Total förbrukning i kWh per dygn |11.0 |
-| Vilka apparater fick en tid och vilka hoppades över? | Fick tid: Washer,Vacuum,CoffeeMachine,Aircondition. <br>Fick inte: Refrigerator, Oven, GamingConsole |
+| Vilka apparater fick en tid och vilka hoppades över? | Fick tid: Washer, Vacuum, CoffeeMachine, Aircondition. <br>Fick inte: Refrigerator, Oven, GamingConsole |
 
 **1. Vilka beslut behövde du fatta själv?** Ge ett exempel.
 
-Jag valde att inte skriva över TurnOn/Off(), behövs bara om man vill skriva ut att de startar/stoppas. Valde därför att dra nytta av arv istället och använda basklassens metoder.
+Jag valde att inte skriva över TurnOn/Off(), det behövs bara om man vill skriva ut att de startar/stoppas. Valde därför att dra nytta av arv istället och använda basklassens metoder.
 
 **2. Hur kunde luftkonditioneringen fungera ihop med den befintliga koden?**
 
@@ -281,13 +281,13 @@ Fungerar enligt funktionskrav och uppfyller de förväntade resultaten.
 
 **3. Vilka objektorienterade principer använde du?** Visa var de syns i din kod.
 
-Jag använde mig av arv genom att använda TurnOn/Off från Appliance och även genom att använda mig av Appliance konstruktorn. 
+Jag använde mig av arv genom att använda TurnOn/Off från Appliance och även genom att använda mig av Appliance-konstruktorn. 
 
 Jag använder mig även av polymorfism genom basklassens metoder genom att använda override på GetDailyEnergyUsage samt GetInfo.
 
-Jag använder mig av inkapsling genom till exempel ha internal på klassen Aircondition och även private set för NextRun. Även genom protected set för IsOn i tidigare delar inom Appliance. Private list _devices inom controllern.
+Jag använder mig av inkapsling genom till exempel att ha internal på klassen Aircondition och även private set för NextRun. Även genom protected set för IsOn i tidigare delar inom Appliance. Private list _devices inom controllern.
 
-Jag har använt mig av abstraction genom den abstrakta klassen Appliance och GetDailyEnergyUsage som är en metod klass som implementeras i subklasser, men även genom användandet av interface ISchedulable.
+Jag har använt mig av abstraction genom den abstrakta klassen Appliance och GetDailyEnergyUsage som är en metod som implementeras i subklasser, men även genom användandet av interface ISchedulable.
 
 ## Avslutande frågor
 
@@ -295,22 +295,22 @@ Du kan hänvisa till ett tidigare svar om du redan har förklarat samma sak.
 
 **1. Vad är skillnaden mellan arv och polymorfism i din lösning?**
 
-I min lösning så är de väldigt nära kopplade men det finns några exempel där vi har polymorfism utan arv. Ett exempel är användningen av Ischedulable som låter oss använda en gemensam lista för alla apparater som kan
-schemaläggas. Skillnaden är även att arv låter oss använda funktioner som existerar i till exempel appliance medans polymorfism låter oss att override dessa virtuella metoder för att implementera mer specifika och mer passande 
+I min lösning så är de väldigt nära kopplade men det finns några exempel där vi har polymorfism utan arv. Ett exempel är användningen av ISchedulable som låter oss använda en gemensam lista för alla apparater som kan
+schemaläggas. Skillnaden är även att arv låter oss använda funktioner som existerar i till exempel appliance medan polymorfism låter oss att override dessa virtuella metoder för att implementera mer specifika och mer passande 
 metoder beroende på klasstyp.
 
 **2. Hur kan du använda polymorfism utan att skapa en egen gemensam basklass?**
 
-Man kan göra det genom att använda sig av overloading och skapa flera olika metod-implementationer beroende på vad du får för parametrar, eller att skapa flera konstruktorer för olika parametrar. Man kan även använda sig av
-interface implementationer för att dra nytta av polymorfism.
+Man kan göra det genom att använda sig av overloading och skapa flera olika metodimplementationer beroende på vad du får för parametrar, eller att skapa flera konstruktorer för olika parametrar. Man kan även använda sig av
+interface-implementationer för att dra nytta av polymorfism.
 
 **3. Varför passar en abstrakt klass för `Appliance` och ett interface för `ISchedulable`?**
 
-För att Appliance innehåller delad funktionalitet och ISchedulable som är ett interface är ett kontrakt som säger att alla klasser som implementerar det, måste implementera Schedule så att de kan schemaläggas.
+För att Appliance innehåller delad funktionalitet och ISchedulable som är ett interface är ett kontrakt som säger att alla klasser som implementerar det måste implementera Schedule så att de kan schemaläggas.
 
 **4. Hur kan en controller hantera en apparattyp som ännu inte fanns när du skrev den?**
 
-Genom polymorfism och abstraktion, den behöver inte veta implementationsdetaljer så länge den vet att nya apparater är av typ Appliance, då är det garanterat att de har rätt beteende för att fungera med controllern.
+Genom polymorfism och abstraktion; den behöver inte veta implementationsdetaljer så länge den vet att nya apparater är av typ Appliance; då är det garanterat att de har rätt beteende för att fungera med controllern.
 
 **5. Vilken kod skulle du behöva ändra för att lägga till tio nya apparattyper i morgon?**
 
@@ -318,8 +318,8 @@ Endast i main och kod för de nya apparaterna likt för luftkonditioneringen.
 
 ## Inför inlämningen
 
-- [ ] Jag har återställt experimenten och kontrollerat att programmet bygger och körs.
-- [ ] Jag har testat den färdiga lösningen med alla sju apparaterna.
-- [ ] Jag har besvarat de obligatoriska delarna och de avslutande frågorna.
-- [ ] Jag har pushat projektfilen, källkoden och `Reflektioner.md` till mitt Git-repo och kontrollerat att filerna finns där.
+- [x] Jag har återställt experimenten och kontrollerat att programmet bygger och körs.
+- [x] Jag har testat den färdiga lösningen med alla sju apparaterna.
+- [x] Jag har besvarat de obligatoriska delarna och de avslutande frågorna.
+- [x] Jag har pushat projektfilen, källkoden och `Reflektioner.md` till mitt Git-repo och kontrollerat att filerna finns där.
 

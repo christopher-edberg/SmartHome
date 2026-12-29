@@ -22,11 +22,10 @@
         }
         public override string GetInfo()
         {
-            return $"{base.GetInfo()}, Battery Level: {BatteryLevel} %";
+            return $"{base.GetInfo()} Battery Level: {BatteryLevel} %";
         }
         public override double GetDailyEnergyUsage()
         {
-            // TODO: Returnera 0 tills vidare.
             return 0.4;
         }
 
