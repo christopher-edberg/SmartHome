@@ -302,7 +302,7 @@ metoder beroende på klasstyp.
 **2. Hur kan du använda polymorfism utan att skapa en egen gemensam basklass?**
 
 Man kan göra det genom att använda sig av overloading och skapa flera olika metodimplementationer beroende på vad du får för parametrar, eller att skapa flera konstruktorer för olika parametrar. Man kan även använda sig av
-interface-implementationer för att dra nytta av polymorfism.
+interface-implementationer för att dra nytta av polymorfism. Vi kan även använda oss av generics.
 
 **3. Varför passar en abstrakt klass för `Appliance` och ett interface för `ISchedulable`?**
 
